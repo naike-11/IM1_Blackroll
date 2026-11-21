@@ -31,6 +31,16 @@
     padding: 0 ;
 }
 
+body{
+    background-color:var(--color-primary);
+
+}
+
+header{
+    background-color: var(--color-secondary);
+
+}
+
 .hauptnav{
     display: flex;
     flex-direction: row;
@@ -41,7 +51,7 @@
     margin: 0 ;
     padding: 15px;
     a{
-        font-family: Prompt;
+        font-family: Prompt, serif;
         color: var(--text-color-header-and-footer);
     }
 
@@ -60,35 +70,74 @@
     }
 }
 
-.headerbild{
-    h1{
+.headertitel {
+    h1 {
+        display: flex;
+        justify-content: center;
         font-family: Impact, sans-serif;
-    }
-    font-size: 150px;
-    h2{
-        font-family: Impact;
-    }
-    h3{
-        font-family: Prompt;
+        font-size: 310px;
     }
 
 }
 
-body{
-    background-color:var(--color-primary);
-
-}
-
-header{
-    background-color: var(--color-secondary);
-
+.headerbild{
+    width: 100%;
 }
 
 main{
 
 }
+h2{
+    font-family: Prompt;
+    text-indent: 50px;
+}
+p{
+    font-family: Prompt;
+    text-indent: 50px;
+}
+
+.button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-button);
+    color: var(--text-color-button);
+    border-radius: 20px;
+    padding: 10px;
+
+}
+
+.cardwrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+
+
+    article {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        background-color: var(--color-felder);
+        border-radius: 20px;
+
+
+            font-family: Impact;
+        }
+    margin: 110px;
+
+        p {
+            font-family: Prompt;
+        }
+
+    img{
+        width:250px;
+        border-radius: 20px;
+    }
+}
 
 
 footer{
-
+}
 }
