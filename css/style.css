@@ -21,7 +21,7 @@
     --text-color-button: #DCD2CA;
     --text-color: #DCD2CA;
     --color-felder: #413A36;
-    --color-button: #D64519;
+    --color-button: #a84927;
     --global-max-width: 1200px;
     --text-color-header-and-footer: #DCD2CA;
 }
@@ -78,6 +78,7 @@ header{
         justify-content: center;
         font-family: Impact, sans-serif;
         font-size: 310px;
+        color: var(--text-color);
     }
 }
 
@@ -93,9 +94,11 @@ main {
         h2 {
             font-family: Impact, sans-serif;
             font-size:60px;
+            color: var(--text-color);
         }
         p {
             font-family: Prompt, sans-serif;
+            color: var(--text-color);
         }
     }
 }
@@ -118,6 +121,7 @@ main {
     margin-top: 30px;
 
 
+
     article {
         display: flex;
         flex-direction: column;
@@ -126,16 +130,19 @@ main {
         padding: 15px;
         background-color: var(--color-felder);
         border-radius: 20px;
+        box-shadow: black 0 20px 20px -8px;
     }
 
     h2 {
         font-family: Impact, sans-serif;
         font-size: 30px;
+        color: var(--text-color);
     }
 
     p {
         font-family: Prompt, sans-serif;
         text-align: center;
+        color: var(--text-color);
     }
 
     img{
@@ -195,6 +202,50 @@ footer{
         border-radius: 20px;
         padding: 10px 25px;
         margin-left: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        background-color: var(--color-secondary);
+
+    }
+
+    .hauptnav {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .headertitel {
+        h1 {
+            display: flex;
+            justify-content: center;
+            font-family: Impact, sans-serif;
+            font-size: 70px;
+            color: var(--text-color);
+
+        }
+    }
+    .headerbild{
+        width: 100%;
+    }
+
+    main {
+        .blackrolldescription {
+            margin-left: 30px;
+            margin-top: 10px;
+
+            h2 {
+                font-family: Impact, sans-serif;
+                font-size:20px;
+                color: var(--text-color);
+            }
+            p {
+                font-family: Prompt, sans-serif;
+                color: var(--text-color);
+                font-size: 10px;
+            }
+        }
     }
 }
 
