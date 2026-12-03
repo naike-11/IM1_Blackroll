@@ -13,6 +13,7 @@
     --color-button: #D64519;
     --global-max-width: 1200px;
     --text-color-header-and-footer: #DCD2CA;
+    --text-color-kontaktformular: #3E3C3B;
 }
 
 [data-theme="dark"]{
@@ -24,6 +25,7 @@
     --color-button: #a84927;
     --global-max-width: 1200px;
     --text-color-header-and-footer: #DCD2CA;
+    --text-color-kontaktformular: #DFD5CD;
 }
 
 *{
@@ -73,9 +75,13 @@ header{
 
 
 .headertitel {
+    max-width: var(--global-max-width);
+    width: 90%;
+    margin: 0 auto;
     h1 {
         display: flex;
         justify-content: center;
+        text-align: center;
         font-family: Impact, sans-serif;
         font-size: 310px;
         color: var(--text-color);
@@ -88,28 +94,45 @@ header{
 
 main {
     .blackrolldescription {
-        margin-left: 50px;
-        margin-top: 30px;
-
-        h2 {
-            font-family: Impact, sans-serif;
-            font-size:60px;
-            color: var(--text-color);
-        }
-        p {
-            font-family: Prompt, sans-serif;
-            color: var(--text-color);
-        }
+        max-width: var(--global-max-width);
+        width: 90%;
+        margin: 0 auto;
     }
+}
+
+h2 {
+    font-family: Impact, sans-serif;
+    font-size:60px;
+    color: var(--text-color);
+    padding-top: 10px;
+    max-width: var(--global-max-width);
+    margin: 0 auto;
+}
+
+h3 {
+    font-family: Impact, sans-serif;
+    font-size: 30px;
+    color: var(--text-color);
+    padding-top: 10px;
+    max-width: var(--global-max-width);
+    margin: 0 auto;
+}
+p {
+    font-family: Prompt, sans-serif;
+    color: var(--text-color);
+    max-width: var(--global-max-width);
+    margin: 0 auto;
 }
 
 .button{
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 130px;
     background-color: var(--color-button);
     color: var(--text-color-button);
     border-radius: 20px;
+    border: none;
     padding: 10px;
 }
 
@@ -117,9 +140,10 @@ main {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 80px;
-    margin: 110px 90px;
-    margin-top: 30px;
-
+    max-width: var(--global-max-width);
+    width: 90%;
+    margin: 0 auto;
+    padding: 50px;
 
 
     article {
@@ -133,10 +157,10 @@ main {
         box-shadow: black 0 20px 20px -8px;
     }
 
-    h2 {
-        font-family: Impact, sans-serif;
-        font-size: 30px;
-        color: var(--text-color);
+    img {
+        width: 80%;
+        border-radius: 25px;
+        padding: 15px;
     }
 
     p {
@@ -144,37 +168,91 @@ main {
         text-align: center;
         color: var(--text-color);
     }
+}
 
-    img{
-        width:250px;
-        border-radius: 25px;
-        padding: 15px;
+.kontakt-bereich{
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 auto 50px auto;
+}
+
+.kontakt-intro{
+    margin: 50px 0;
+
+    h2 {
+        font-family: Impact, sans-serif;
+        font-size: 60px;
+        color: var(--text-color);
+        margin: 0 0 10px 0;
+    }
+
+    p {
+        font-family: Prompt, sans-serif;
+        color: var(--text-color);
+        margin: 0;
     }
 }
-
-form{
+form {
     display: flex;
     flex-direction: column;
-}
+    align-items: flex-start;
+    max-width: var(--global-max-width);
+    width: 100%;
+    margin: 0 auto;
+    #nachricht{
+        padding-bottom: 350px;
+    }
 
-footer{
+    label {
+        padding: 10px;
+        border-radius: 20px;
+        font-family: Prompt, sans-serif;
+    }
+
+    input {
+        align-items: flex-start;
+        background-color: var(--color-felder);
+        width: 100%;
+        border-radius: 20px;
+        border: none;
+        box-sizing: border-box;
+        font-family: Prompt, sans-serif;
+        color: var(--text-color-kontaktformular);
+        padding: 10px;
+    }
+
+    .button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 130px;
+        background-color: var(--color-button);
+        color: var(--text-color-button);
+        border-radius: 20px;
+        border: none;
+        padding: 10px;
+        margin-top: 25px;
+    }
+}
+    .kartenbild{
+        width: 100%;
+        display: block;
+    }
+
+footer {
     background-color: var(--color-secondary);
     padding: 40px;
-
     h1 {
         font-family: Impact, sans-serif;
         color: var(--text-color-header-and-footer);
         font-size: 50px;
     }
 
-    p{
-        font-family: Prompt, sans-serif;
-        color: var(--text-color-header-and-footer);
-    }
-    img{
+    img {
         width: 40px;
     }
-    .footer-content{
+
+    .footer-content {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -183,9 +261,14 @@ footer{
         height: 70px;
         gap: 150px;
 
-
+        p {
+            font-family: Prompt, sans-serif;
+            color: var(--text-color-header-and-footer);
+            margin: 0;
         }
-    .footer-titel{
+    }
+
+    .footer-titel {
         display: flex;
         flex-direction: row;
         justify-content: flex-start;
@@ -226,7 +309,8 @@ footer{
 
         }
     }
-    .headerbild{
+
+    .headerbild {
         width: 100%;
     }
 
@@ -237,9 +321,10 @@ footer{
 
             h2 {
                 font-family: Impact, sans-serif;
-                font-size:20px;
+                font-size: 20px;
                 color: var(--text-color);
             }
+
             p {
                 font-family: Prompt, sans-serif;
                 color: var(--text-color);
@@ -248,4 +333,5 @@ footer{
         }
     }
 }
+
 

@@ -35,23 +35,34 @@
 </header>
 
 <main>
-    <h1>Kontakt</h1>
+    <div class="kontakt-bereich">
+        <div class="headertitel">
+            <h1>Kontakt</h1>
+        </div>
 
-    <form action="">
-        <label for="vorname">Vorname</label>
-        <input type="text" name="vorname" id="vorname" required placeholder="Max">
+        <div class="kontakt-intro">
+        <h2>Let's get in touch!</h2>
+        <p>Du hast fragen zur Blackroll oder zum Projekt? Schrieb mir gerne eine Nachricht.</p>
+        </div>
 
-        <label for="nachname">Nachname</label>
-        <input type="text" name="nachname" id="nachname" required placeholder="Muster">
+        <form action="">
+            <label for="vorname">Vorname</label>
+            <input type="text" name="vorname" id="vorname" required placeholder="Max">
 
-        <label for="email">E-Mail</label>
-        <input type="text" name="email" id="email" required placeholder="maxmuster@beispiel.ch">
+            <label for="nachname">Nachname</label>
+            <input type="text" name="nachname" id="nachname" required placeholder="Muster">
 
-        <label for="nachricht">Nachricht</label>
-        <input type="text" name="nachricht" id="nachricht" required placeholder="Sehr geehrte Damen und Herren">
+            <label for="email">E-Mail</label>
+            <input type="text" name="email" id="email" required placeholder="maxmuster@beispiel.ch">
 
-        <input type="submit" value="Senden">
-    </form>
+            <label for="nachricht">Nachricht</label>
+            <input type="text" name="nachricht" id="nachricht" required placeholder="Sehr geehrte Damen und Herren">
+
+            <input type="submit" value="Senden" class="button">
+
+        </form>
+    </div>
+    <img src="../img/karte.png" alt="Karte" class="kartenbild">
 </main>
 
 <footer>
