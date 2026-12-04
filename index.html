@@ -14,22 +14,14 @@
     <header>
         <nav class="hauptnav">
             <img src="../img/logo.png" alt="Logo">
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger-icon">&#9776;</label>
+
             <ul>
-                <li>
-                    <a href="index.html">Startseite</a>
-                </li>
-
-                <li>
-                    <a href="uebermich.html">Über mich</a>
-                </li>
-
-                <li>
-                    <a href="kontakt.html">Kontakt</a>
-                </li>
-
-                <li>
-                    <a href="impressum.html">Impressum</a>
-                </li>
+                <li><a href="index.html">Startseite</a></li>
+                <li><a href="uebermich.html">Über mich</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+                <li><a href="impressum.html">Impressum</a></li>
             </ul>
         </nav>
     </header>
@@ -48,24 +40,60 @@
 
         <section class="cardwrapper">
             <article>
+                <div class="card-text">
                 <h3>Regeneration</h3>
                 <p>Beschleunigt die Erholung nach dem Sport und fördert die Durchblutung.</p>
+                <a href="#modal-regeneration" class="button">Mehr erfahren</a>
+                </div>
+
                 <img src="../img/regeneration.jpeg" alt="Regeneration">
-                <button class="button">Mehr erfahren</button>
+
+                <div class="modal" id="modal-regeneration">
+                    <div class="modal-content">
+                        <a href="#close" class="close">&times;</a>
+                        <h3>Wade- & Hamstring-Rollout</h3>
+                        <p>Setze dich auf die Matte, lege dein gestrecktes Bein auf die Blackroll und stelle das andere Bein zur Stabilisierung angewinkelt auf. Stütze dich mit den Händen hinter dem Körper ab, hebe das Gesäss leicht an und rolle langsam vom Sprunggelenk über die Wade bis hoch zur Oberschenkelrückseite (Hamstrings) vor und zurück.</p>
+                        <p>Dauer: ca. 45–60 Sekunden pro Bein</p>
+                    </div>
+                </div>
             </article>
 
             <article>
+                <div class="card-text">
                 <h3>Mobilität</h3>
                 <p>Löst verklebte Faszien und verbessert spürbar die Beweglichkeit.</p>
+                <a href="#modal-mobilitaet" class="button">Mehr erfahren</a>
+                </div>
+
                 <img src="../img/mobility.jpeg" alt="Mobility">
-                <button class="button">Mehr erfahren</button>
+
+                <div class="modal" id="modal-mobilitaet">
+                    <div class="modal-content">
+                        <a href="#close" class="close">&times;</a>
+                        <h3>Schulter- & Brustwirbel-Stretch</h3>
+                        <p>Gehe in den Vierfüsslerstand und lege beide Unterarme bzw. Handgelenke gestreckt auf die Blackroll. Schiebe die Rolle nun langsam nach vorne, während dein Gesäss über den Knien bleibt und dein Brustkorb Richtung Matte sinkt. Halte die Dehnung kurz am tiefsten Punkt und rolle kontrolliert wieder zurück.</p>
+                        <p>Dauer: 6–8 langsame Wiederholungen oder 45 Sekunden halten</p>
+                    </div>
+                </div>
             </article>
 
             <article>
+                <div class="card-text">
                 <h3>Prävention</h3>
                 <p>Beugt Muskelkater und einseitigen Belastungen im Sitz-Alltag vor.</p>
+                <a href="#modal-praevention" class="button">Mehr erfahren</a>
+                </div>
+
                 <img src="../img/praevention.jpeg" alt="Prävention">
-                <button class="button">Mehr erfahren</button>
+
+                <div class="modal" id="modal-praevention">
+                    <div class="modal-content">
+                        <a href="#close" class="close">&times;</a>
+                        <h3>Plank</h3>
+                        <p>Gehe in den Unterarmstütz und lege deine Schienbeine bzw. Sprunggelenke auf die Blackroll. Spanne Bauch und Gesäss fest an, sodass dein Körper von Kopf bis Fuss eine gerade Linie bildet, und gleiche die Rollbewegung der Blackroll aktiv aus. Diese instabile Halteübung trainiert die Tiefenmuskulatur und schützt langfristig vor Rückenschmerzen.</p>
+                        <p>Dauer: 3 Durchgänge à 30–45 Sekunden halten</p>
+                    </div>
+                </div>
             </article>
         </section>
     </main>
@@ -78,8 +106,10 @@
 
          <div class="footer-content">
              <p>© 2026 | Naike Laneve</p>
-             <p>Impressum</p>
-             <p>Kontakt</p>
+             <ul>
+                 <li> <a href="impressum.html">Impressum</a></li>
+                 <li> <a href="kontakt.html">Kontakt</a></li>
+             </ul>
              <button id="toggle-theme" class="theme-button">THEME</button>
          </div>
     </footer>

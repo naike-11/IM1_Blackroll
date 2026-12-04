@@ -42,7 +42,10 @@ header{
     background-color: var(--color-secondary);
 
 }
-
+.menu-toggle,
+.burger-icon {
+    display: none;
+}
 .hauptnav{
     display: flex;
     flex-direction: row;
@@ -83,7 +86,7 @@ header{
         justify-content: center;
         text-align: center;
         font-family: Impact, sans-serif;
-        font-size: 310px;
+        font-size: clamp(70px, 21vw, 310px);
         color: var(--text-color);
     }
 }
@@ -109,31 +112,12 @@ h2 {
     margin: 0 auto;
 }
 
-h3 {
-    font-family: Impact, sans-serif;
-    font-size: 30px;
-    color: var(--text-color);
-    padding-top: 10px;
-    max-width: var(--global-max-width);
-    margin: 0 auto;
-}
+
 p {
     font-family: Prompt, sans-serif;
     color: var(--text-color);
     max-width: var(--global-max-width);
     margin: 0 auto;
-}
-
-.button{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 130px;
-    background-color: var(--color-button);
-    color: var(--text-color-button);
-    border-radius: 20px;
-    border: none;
-    padding: 10px;
 }
 
 .cardwrapper {
@@ -151,23 +135,107 @@ p {
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
-        padding: 15px;
+        padding: 20px;
         background-color: var(--color-felder);
         border-radius: 20px;
         box-shadow: black 0 20px 20px -8px;
     }
 
+    .card-text{
+        display: contents;
+    }
+    h3 {
+        order: 1;
+        font-family: Impact, sans-serif;
+        font-size: 30px;
+        color: var(--text-color);
+        max-width: var(--global-max-width);
+        margin: 0 auto;
+        text-align: center;
+    }
+
     img {
-        width: 80%;
+        order: 3;
+        width: 90%;
         border-radius: 25px;
-        padding: 15px;
     }
 
     p {
+        order: 2;
         font-family: Prompt, sans-serif;
-        text-align: center;
+        text-align: justify;
+        padding: 10px 30px;
         color: var(--text-color);
     }
+}
+
+.button{
+    order: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 130px;
+    background-color: var(--color-button);
+    color: var(--text-color-button);
+    border-radius: 20px;
+    border: none;
+    padding: 10px;
+    text-decoration: none;
+    font-family: Prompt, sans-serif;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    inset: 0;
+    justify-content: center;
+
+}
+.modal:target {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.modal-content {
+    background-color: var(--color-felder);
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 40%;
+    width: 100%;
+    box-shadow: black 0 20px 20px -8px;
+    h3{
+        font-family: Impact, sans-serif;
+        font-size: 30px;
+        color: var(--text-color);
+        padding-top: 10px;
+        max-width: var(--global-max-width);
+        margin: 0 auto;
+        text-align: center;
+    }
+    p {
+        font-family: Prompt, sans-serif;
+        color: var(--text-color);
+        max-width: var(--global-max-width);
+        margin: 0 auto;
+        text-align: justify;
+        padding: 15px 50px;
+    }
+}
+.close {
+    color: var(--color-button);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 .kontakt-bereich{
@@ -217,8 +285,11 @@ form {
         border: none;
         box-sizing: border-box;
         font-family: Prompt, sans-serif;
-        color: var(--text-color-kontaktformular);
         padding: 10px;
+    }
+    input::placeholder{
+        color: var(--text-color-kontaktformular);
+        opacity: 70%;
     }
 
     .button {
@@ -261,10 +332,27 @@ footer {
         height: 70px;
         gap: 150px;
 
+
         p {
             font-family: Prompt, sans-serif;
             color: var(--text-color-header-and-footer);
             margin: 0;
+        }
+        ul{
+            list-style-type: none;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 150px;
+
+            a{
+                color: var(--text-color-header-and-footer);
+                font-family: Prompt, sans-serif;
+                text-decoration: none;
+                font-size: 15px;
+            }
+
         }
     }
 
@@ -285,6 +373,7 @@ footer {
         border-radius: 20px;
         padding: 10px 25px;
         margin-left: auto;
+        border: none;
     }
 }
 
@@ -298,6 +387,23 @@ footer {
         display: flex;
         flex-direction: row;
     }
+
+    .burger-icon {
+        display: block;
+        font-size: 32px;
+        color: var(--text-color-header-and-footer);
+        cursor: pointer;
+    }
+
+    .hauptnav ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px 0;
+        width: 100%;
+        background-color: var(--color-secondary);
+    }
+
 
     .headertitel {
         h1 {
@@ -316,20 +422,210 @@ footer {
 
     main {
         .blackrolldescription {
-            margin-left: 30px;
-            margin-top: 10px;
 
             h2 {
                 font-family: Impact, sans-serif;
                 font-size: 20px;
                 color: var(--text-color);
+                padding: 20px 20px 0;
             }
 
             p {
                 font-family: Prompt, sans-serif;
                 color: var(--text-color);
                 font-size: 10px;
+                padding: 0 20px;
             }
+        }
+
+        .button{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            background-color: var(--color-button);
+            color: var(--text-color-button);
+            border-radius: 20px;
+            border: none;
+            padding: 5px;
+            text-decoration: none;
+            font-family: Prompt, sans-serif;
+            font-size: 10px;
+            margin-top: 15px;
+
+        }
+
+        .cardwrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 20px 20px 60px;
+            text-align: left;
+
+
+            .card-text{
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+
+            article {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 20px;
+                background-color: var(--color-felder);
+                border-radius: 20px;
+                box-shadow: black 0 20px 20px -8px;
+                font-size: 10px;
+
+            }
+
+            h3 {
+                font-family: Impact, sans-serif;
+                font-size: 15px;
+                color: var(--text-color);
+                max-width: var(--global-max-width);
+                text-align: left;
+                margin: 0;
+                padding: 0;
+            }
+
+            img {
+                width: 50%;
+                border-radius: 15px;
+                align-items:flex-end;
+                margin-left: 15px;
+            }
+
+            p {
+                font-family: Prompt, sans-serif;
+                text-align: justify;
+                color: var(--text-color);
+                padding: 5px 0 5px 0;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            inset: 0;
+            justify-content: center;
+
+        }
+        .modal:target {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .modal-content {
+            background-color: var(--color-felder);
+            margin: 15px auto;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 60%;
+            width: 100%;
+            box-shadow: black 0 20px 20px -8px;
+            h3{
+                font-family: Impact, sans-serif;
+                font-size: 15px;
+                color: var(--text-color);
+                padding-top: 10px;
+                margin: 0 auto;
+                text-align: center;
+            }
+            p {
+                font-family: Prompt, sans-serif;
+                color: var(--text-color);
+                margin: 0 auto;
+                text-align: justify;
+                padding: 15px 30px;
+                font-size: 10px;
+            }
+        }
+        .close {
+            color: var(--color-button);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    }
+
+    footer {
+        background-color: var(--color-secondary);
+        padding: 20px;
+        h1 {
+            font-family: Impact, sans-serif;
+            color: var(--text-color-header-and-footer);
+            font-size: 30px;
+        }
+
+        img {
+            width: 20px;
+        }
+
+
+        .footer-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            background-size: cover;
+            height: 70px;
+            gap: 20px;
+
+            p {
+                font-family: Prompt, sans-serif;
+                color: var(--text-color-header-and-footer);
+                margin: 0;
+                font-size: 8px;
+            }
+
+            ul{
+                list-style-type: none;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+
+                a{
+                    color: var(--text-color-header-and-footer);
+                    font-family: Prompt, sans-serif;
+                    text-decoration: none;
+                    font-size: 8px;
+                }
+            }
+        }
+
+        .footer-titel {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--color-button);
+            color: var(--text-color-button);
+            border-radius: 20px;
+            padding: 5px 20px;
+            margin-left: auto;
+            border: none;
+            font-size: 8px;
         }
     }
 }
