@@ -56,7 +56,7 @@ header{
     padding: 15px;
 
     a{
-        font-family: Prompt, serif;
+        font-family: Prompt, sans-serif;
         color: var(--text-color-header-and-footer);
         text-decoration: none;
         font-size: clamp(8px, 1.2vw, 14px);
@@ -163,10 +163,10 @@ h4 {
     p {
         order: 2;
         font-family: Prompt, sans-serif;
-        text-align: justify;
+        text-align: left;
         padding: 10px 30px;
         color: var(--text-color);
-        font-size: clamp(8px, 1.2vw, 14px);
+        font-size: clamp(7px, 1.2vw, 14px);
     }
 }
 
@@ -268,7 +268,7 @@ form {
         font-size: clamp(8px, 1.2vw, 14px);
     }
 
-    input {
+    input, textarea {
         align-items: flex-start;
         background-color: var(--color-felder);
         width: 100%;
@@ -279,7 +279,7 @@ form {
         padding: 10px;
         font-size: clamp(8px, 1.2vw, 14px);
     }
-    input::placeholder{
+    input::placeholder, textarea::placeholder{
         color: var(--text-color-kontaktformular);
         opacity: 70%;
     }
@@ -302,6 +302,65 @@ form {
         width: 100%;
         display: block;
     }
+
+.uebermichhero{
+    background-image: url("../img/uebermich.JPG");
+    background-size: cover;
+    aspect-ratio: 5000/2800;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.headertitelhero {
+    display: flex;
+    flex-direction: column;
+    max-width: var(--global-max-width);
+    width: fit-content;
+    align-items: baseline;
+    h1 {
+        display: flex;
+        text-align: left;
+        font-family: Impact, sans-serif;
+        font-size: clamp(70px, 21vw, 310px);
+        color: var(--text-color-header-and-footer);
+        padding-left: 20px;
+    }
+    h2 {
+        font-family: Impact, sans-serif;
+        font-size: clamp(20px, 5vw, 60px);
+        color: var(--text-color-header-and-footer);
+        max-width: var(--global-max-width);
+        align-self: flex-end;
+        margin: 0;
+        padding: 0 0 20px 0 ;
+        margin-top: -35px;
+    }
+}
+.uebermichcontent{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    max-width: var(--global-max-width);
+    width: 90%;
+    margin: 20px auto;
+    background-color: var(--color-felder);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: black 0 20px 20px -8px;
+    img{
+        width: 20%;
+        border-radius: 20px;
+    }
+    article {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 40px;
+    }
+
+}
 
 footer {
     background-color: var(--color-secondary);
@@ -381,11 +440,11 @@ footer {
     }
 
     .hauptnav {
+        position: relative;
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        background-size: cover;
         height: 50px;
         padding: 15px;
 
@@ -396,10 +455,27 @@ footer {
         ul {
             display: none;
             flex-direction: column;
-            align-items: center;
-            padding: 25px 0;
+            align-items: flex-end;
+            gap: 20px;
+            padding: 25px 30px 30px 0;
             width: 100%;
+            position: absolute;
+            box-sizing: border-box;
+            top: 100%;
+            left: 0;
             background-color: var(--color-secondary);
+            z-index: 50;
+
+            a {
+                font-family: Impact, sans-serif;
+                font-size: clamp(20px, 5vw, 60px);
+                color: var(--text-color-header-and-footer);
+                text-decoration: none;
+            }
+        }
+
+        .menu-toggle:checked ~ ul {
+            display: flex;
         }
     }
 
@@ -520,10 +596,10 @@ footer {
 
         p {
             font-family: Prompt, sans-serif;
-            text-align: justify;
+            text-align: start;
             color: var(--text-color);
             padding: 5px 0 5px 0;
-            font-size: clamp(8px, 1.2vw, 14px);
+            font-size: clamp(7px, 1.2vw, 14px);
         }
     }
 
